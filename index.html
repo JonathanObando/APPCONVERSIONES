@@ -42,7 +42,7 @@
         margin-bottom:20px;
         color:#00ff99;
     }
-
+/*ESTILO DE TODO EL CONSTENEDOR*/
     select, input, button{
         width:100%;
         padding:10px;
@@ -76,6 +76,7 @@
         font-weight:bold;
         line-height:1.6;
     }
+    /*ESTILO DEL PIE DE PAGINA*/
     footer{
     position: fixed;
     bottom: 0;
@@ -106,7 +107,6 @@
 
 <div class="container">
     <h2>Conversor de Sistemas Numéricos</h2>
-
     <select id="baseOrigen">
 
         <option value="2">Binario</option>
@@ -115,6 +115,7 @@
         <option value="16">Hexadecimal</option>
         
     </select>
+    
 
     <input type="text" id="numero" placeholder="Ingrese el número">
     
@@ -126,7 +127,7 @@
 
 
 
-<script>
+<script>//PERMITE INTERACTUAR CON CSS
     
     
 
@@ -140,7 +141,7 @@ function convertir() {
 
     let decimal = parseInt(numero, base);/*OPERACION DE CONVERSION DE NUMERO A DECIMAL*/
 
-    if (isNaN(decimal)) {  /*condicion de no valido */ 
+    if (isNaN(decimal)) {  /*CONDICION DE CARACTER NO VALIDO  */ 
      
         /*MENSAJE DE ERROR EN CASO QUE INGRESE UN CARACTER NO PERMITIDO */
         resultadoDiv.innerHTML = "ERROR.";
@@ -184,18 +185,18 @@ for(let x = 0; x < columnas; x++){
 }
 
 function dibujar(){
-    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";//FONDO NEGRO 
+    ctx.fillRect(0, 0, canvas.width, canvas.height);//EFECTO DESVANECIMIENTO
 
-    ctx.fillStyle = "#00ff99";
-    ctx.font = fontSize + "px monospace";
+    ctx.fillStyle = "#00ff99";//CAMBIA EL COLOR A VERDE NEON
+    ctx.font = fontSize + "px monospace";//DEFINE LA FUENTE (DE LETRAS A CODIGO)
 /*CONDICION PARA QUE LOS 0-1 ESTEN EN PANTALLA*/
     for(let i = 0; i < drops.length; i++){
         const texto = letras.charAt(Math.floor(Math.random()*letras.length));
         ctx.fillText(texto, i*fontSize, drops[i]*fontSize);/*ACA SE CALCULA POSICIONES*/
 /*CONDICION PARA QUE LOS NUMEROS EMPIECEN NUEVAMENTE DE ARRIBA HACIA ABAJO */
-        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
-            drops[i] = 0;
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){//GENERA NUMERO ALEATORIO ENTRE 0 Y 1
+            drops[i] = 0;//REINICIA LA COLUMNA PARA EMPEZAR DESDE ARRIBA
         }
 
         drops[i]++;/*ARREGLO PARA QUE DESCIENDA LOS NUMEROS */
