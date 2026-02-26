@@ -14,11 +14,11 @@
     }
 
     body{
-        background: black;
+        background: black;/*FONDO NEGRO DE LA PAGINA*/
         overflow:hidden;
-        color:white;
+        color:white;    
     }
-
+/*ACA EL FONDO VA ATRAZ DEL CONTENIDO, EL ESTILO MATRIX*/
     canvas{
         position:fixed;
         top:0;
@@ -34,7 +34,7 @@
         background: rgba(0,0,0,0.75);
         border-radius:15px;
         backdrop-filter: blur(10px);
-        box-shadow: 0 0 25px rgba(0,255,0,0.4);
+        box-shadow: 0 0 25px rgba(0,255,0,0.4);/*BRILLO VERDE*/
         text-align:center;
     }
 
@@ -57,17 +57,17 @@
         color:#00ff99;
         border:1px solid #00ff99;
     }
-
+/*BOTONES A SELECCIONAR*/
     button{
-        background:#00ff99;
-        color:black;
+        background:#00ff99;/*COLOR DE FONDO DE BOTON */ 
+        color:rgb(32, 28, 28);
         font-weight:bold;
         cursor:pointer;
-        transition:0.3s;
+        transition:0.1s;/*VELOZIDAD DE SELECCION DE BOTON */
     }
-
+/*BOTON CONVERTIR*/
     button:hover{
-        background:#3d7c62;
+        background:#999c9b;/*COLOR DE FOONDO*/
         transform:scale(1.05);
     }
 
@@ -113,6 +113,7 @@
         <option value="10">Decimal</option>
         <option value="8">Octal</option>
         <option value="16">Hexadecimal</option>
+        
     </select>
 
     <input type="text" id="numero" placeholder="Ingrese el número">
@@ -129,20 +130,23 @@
     
     
 
-// CONVERSOR
+/*FUNCION PRINCIPAL*/
 
 function convertir() {
+    /*LET -SE DECLARA VARIABLES*/
     let base = parseInt(document.getElementById("baseOrigen").value);
     let numero = document.getElementById("numero").value;
     let resultadoDiv = document.getElementById("resultado");
 
-    let decimal = parseInt(numero, base);
+    let decimal = parseInt(numero, base);/*OPERACION DE CONVERSION DE NUMERO A DECIMAL*/
 
-    if (isNaN(decimal)) {
+    if (isNaN(decimal)) {  /*condicion de no valido */ 
+     
+        /*MENSAJE DE ERROR EN CASO QUE INGRESE UN CARACTER NO PERMITIDO */
         resultadoDiv.innerHTML = "ERROR.";
         return;
-    }
-
+   } 
+/*ACA SE CONVIERTE EL NUMERO DECIMAL A OTRA BASE*/
     resultadoDiv.innerHTML = `
         Decimal: ${decimal}<br>
         Binario: ${decimal.toString(2)}<br>
@@ -150,6 +154,7 @@ function convertir() {
         Hexadecimal: ${decimal.toString(16).toUpperCase()}
     `;
 }
+/*funcion para limpiar */
 function nuevaConversion(){
     document.getElementById("numero").value = "";
     document.getElementById("resultado").innerHTML = "";
@@ -160,14 +165,16 @@ function nuevaConversion(){
 
 
 // FONDO VERDE
+/*ESTO SE DIBUJA EN EL CANVAS*/
 
 const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
 
+/*HACE QUE OCUPE TODA LA PANTALLA EL FONDO*/
 canvas.height = window.innerHeight;
 canvas.width = window.innerWidth;
 
-const letras = "01";
+const letras = "01";/*ACA SOLO SE INDICA QUE SE REPITE EL 0 Y 1 */
 const fontSize = 18;
 const columnas = canvas.width / fontSize;
 
@@ -182,19 +189,19 @@ function dibujar(){
 
     ctx.fillStyle = "#00ff99";
     ctx.font = fontSize + "px monospace";
-
+/*CONDICION PARA QUE LOS 0-1 ESTEN EN PANTALLA*/
     for(let i = 0; i < drops.length; i++){
         const texto = letras.charAt(Math.floor(Math.random()*letras.length));
-        ctx.fillText(texto, i*fontSize, drops[i]*fontSize);
-
+        ctx.fillText(texto, i*fontSize, drops[i]*fontSize);/*ACA SE CALCULA POSICIONES*/
+/*CONDICION PARA QUE LOS NUMEROS EMPIECEN NUEVAMENTE DE ARRIBA HACIA ABAJO */
         if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
             drops[i] = 0;
         }
 
-        drops[i]++;
+        drops[i]++;/*ARREGLO PARA QUE DESCIENDA LOS NUMEROS */
     }
 }
-
+/*SE REPITE CADA 44MLS*/
 setInterval(dibujar, 44);
 
 // Ajuste responsivo
@@ -206,7 +213,8 @@ window.addEventListener("resize", ()=>{
 
 <footer>
     BY JONATHAN OBANDO
-</footer
+    
+</footer>
 
 </body>
 </html>
